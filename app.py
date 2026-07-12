@@ -164,8 +164,8 @@ def pixelate_release_group(release_group_id: str):
             "message": "El identificador de MusicBrainz no es válido.",
         }), 400
 
-    grid_size = clamp_int(request.args.get("size"), 48, 16, 64)
-    color_count = clamp_int(request.args.get("colors"), 12, 2, 20)
+    grid_size = clamp_int(request.args.get("size"), 192, 16, 192)
+    color_count = clamp_int(request.args.get("colors"), 24, 2, 32)
 
     cache_key = f"{release_group_id.lower()}:{grid_size}:{color_count}"
     cached = cache_get(cache_key)
